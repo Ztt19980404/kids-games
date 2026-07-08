@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 小朋友的互动游戏课堂 🎉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/simple.min.css">
+    <style>
+        .rainbow-bg {
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd);
+            background-size: 400% 400%;
+            animation: rainbow 15s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            text-shadow: 3px 3px 0 #2d3436;
+        }
+
+        .reveal {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid transparent;
+            display: inline-block;
+            margin: 15px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .game-card .emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #fdcb6e, #ffeaa7);
+            color: #2d3436;
+        }
+
+        .input-box {
+            padding: 15px;
+            font-size: 1.5rem;
+            font-family: inherit;
+            border: 5px solid #fff;
+            border-radius: 20px;
+            width: 150px;
+            text-align: center;
+            margin: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #ffeaa7;
+        }
+
+        .feedback {
+            font-size: 1.5rem;
+            padding: 15px 30px;
+            border-radius: 20px;
+            margin: 15px;
+            display: inline-block;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .feedback-correct {
+            background: #00b894;
+            color: white;
+        }
+
+        .feedback-wrong {
+            background: #d63031;
+            color: white;
+        }
+
+        .feedback-hint {
+            background: #74b9ff;
+            color: white;
+        }
+
+        .color-buttons {
+            display: inline-flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .color-btn {
+            width: 100px;
+            height: 100px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+        }
+
+        .color-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .color-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .target-color {
+            width: 150px;
+            height: 150px;
+            border-radius: 25px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .quiz-option {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 4px solid transparent;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+        }
+
+        .quiz-option:hover {
+            transform: translateY(-5px);
+            border-color: #6c5ce7;
+        }
+
+        .quiz-option.correct {
+            background: #00b894;
+            color: white;
+            border-color: #00b894;
+        }
+
+        .quiz-option.wrong {
+            background: #d63031;
+            color: white;
+            border-color: #d63031;
+        }
+
+        .score-box {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 20px;
+            margin: 15px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .score-box p {
+            font-size: 1.2rem;
+            color: #2d3436;
+            margin: 8px 0;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .question-text {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 15px auto;
+            font-size: 1.4rem;
+            color: #2d3436;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .history-list {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px auto;
+            max-height: 120px;
+            overflow-y: auto;
+            max-width: 350px;
+        }
+
+        .history-item {
+            padding: 6px;
+            border-bottom: 1px solid #ddd;
+            font-size: 1rem;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 400px;
+            height: 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #55efc4);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .r-stretch {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal rainbow-bg">
+        <div class="slides">
+            <section data-background-iframe="">
+                <h1 style="color: white; font-size: 3.5rem;">🎉 小朋友的游戏乐园 🎉</h1>
+                <p style="color: white; font-size: 1.8rem; margin-top: 30px;">欢迎来到有趣的互动游戏课堂！</p>
+                <p style="color: white; font-size: 1.3rem; margin-top: 20px;">→ 使用箭头键或点击屏幕底部切换幻灯片</p>
+                <div style="margin-top: 40px;">
+                    <span style="font-size: 5rem;">🎮</span>
+                </div>
+            </section>
+
+            <section data-auto-animate>
+                <h2 style="color: white; font-size: 2.8rem;">选择一个游戏开始吧！</h2>
+                <div style="margin-top: 40px;">
+                    <div class="game-card" onclick="Reveal.slide(2)" style="border-color: #ff6b6b;">
+                        <div class="emoji">🔢</div>
+                        <h3 style="color: #2d3436; margin: 10px 0; font-size: 1.5rem;">猜数字游戏</h3>
+                        <p style="color: #636e72; font-size: 1rem;">猜一猜我想的是哪个数字？</p>
+                    </div>
+                    <div class="game-card" onclick="Reveal.slide(3)" style="border-color: #48dbfb;">
+                        <div class="emoji">🎨</div>
+                        <h3 style="color: #2d3436; margin: 10px 0; font-size: 1.5rem;">颜色匹配游戏</h3>
+                        <p style="color: #636e72; font-size: 1rem;">找出相同的颜色！</p>
+                    </div>
+                    <div class="game-card" onclick="Reveal.slide(4)" style="border-color: #ffeaa7;">
+                        <div class="emoji">❓</div>
+                        <h3 style="color: #2d3436; margin: 10px 0; font-size: 1.5rem;">趣味问答</h3>
+                        <p style="color: #636e72; font-size: 1rem;">来回答有趣的问题！</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-background-iframe="" class="r-stretch">
+                <h2 style="color: white; font-size: 2.5rem;">🔢 猜数字游戏</h2>
+                <p style="color: white; font-size: 1.3rem;">我想了一个1-100之间的数字，猜猜看！</p>
+                <div>
+                    <input type="number" id="guessInput2" class="input-box" min="1" max="100" placeholder="?">
+                </div>
+                <div>
+                    <button class="btn btn-success" onclick="makeGuess2()">猜！</button>
+                    <button class="btn btn-warning" onclick="resetGuessNumber2()">重新开始</button>
+                </div>
+                <div id="guessFeedback2"></div>
+                <div class="score-box">
+                    <p>🎯 猜测次数: <span id="guessCount2">0</span></p>
+                </div>
+                <div class="history-list" id="guessHistory2"></div>
+            </section>
+
+            <section data-background-iframe="" class="r-stretch">
+                <h2 style="color: white; font-size: 2.5rem;">🎨 颜色匹配游戏</h2>
+                <p style="color: white; font-size: 1.3rem;">找出这个颜色！</p>
+                <div id="targetColor2" class="target-color"></div>
+                <div class="color-buttons" id="colorButtons2"></div>
+                <div id="colorFeedback2"></div>
+                <div class="score-box">
+                    <p>⭐ 得分: <span id="colorScore2">0</span></p>
+                    <p>🎮 回合: <span id="colorRound2">1</span></p>
+                </div>
+                <div>
+                    <button class="btn btn-warning" onclick="resetColorMatch2()">重新开始</button>
+                </div>
+            </section>
+
+            <section data-background-iframe="" class="r-stretch">
+                <h2 style="color: white; font-size: 2.5rem;">❓ 趣味问答</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgress2" style="width: 0%;"></div>
+                </div>
+                <div id="questionContainer2" class="question-text"></div>
+                <div class="quiz-options" id="quizOptions2"></div>
+                <div id="quizFeedback2"></div>
+                <div class="score-box">
+                    <p>✨ 得分: <span id="quizScore2">0</span></p>
+                    <p>📚 题目: <span id="quizQuestionNum2">1</span>/<span id="quizTotalQuestions2">0</span></p>
+                </div>
+                <div>
+                    <button class="btn btn-warning" onclick="resetQuiz2()">重新开始</button>
+                </div>
+            </section>
+
+            <section data-background-iframe="">
+                <h2 style="color: white; font-size: 3rem;">🎉 太棒了！🎉</h2>
+                <div style="margin-top: 40px;">
+                    <p style="color: white; font-size: 1.8rem;">今天玩得开心吗？</p>
+                    <div style="font-size: 6rem; margin: 30px;">🌟✨🌟</div>
+                    <button class="btn btn-primary" onclick="Reveal.slide(0)">🏠 返回首页</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            transition: 'concave',
+            slideNumber: true
+        });
+
+        let guessTarget2 = 0;
+        let guessCount2 = 0;
+        let guessHistory2 = [];
+
+        const colors2 = [
+            { name: '红色', color: '#ff6b6b', emoji: '🔴' },
+            { name: '蓝色', color: '#54a0ff', emoji: '🔵' },
+            { name: '绿色', color: '#00b894', emoji: '🟢' },
+            { name: '黄色', color: '#ffeaa7', emoji: '🟡' },
+            { name: '紫色', color: '#a29bfe', emoji: '🟣' },
+            { name: '橙色', color: '#fdcb6e', emoji: '🟠' }
+        ];
+        let targetColorIndex2 = 0;
+        let colorScore2 = 0;
+        let colorRound2 = 1;
+
+        const quizQuestions2 = [
+            { question: '太阳是什么颜色的？', options: ['红色', '蓝色', '绿色', '黄色'], correct: 3 },
+            { question: '天空是什么颜色的？', options: ['红色', '蓝色', '绿色', '紫色'], correct: 1 },
+            { question: '小草是什么颜色的？', options: ['蓝色', '绿色', '紫色', '橙色'], correct: 1 },
+            { question: '1+1等于几？', options: ['1', '2', '3', '4'], correct: 1 },
+            { question: '猫有几条腿？', options: ['2条', '3条', '4条', '5条'], correct: 2 },
+            { question: '鱼生活在哪里？', options: ['树上', '水里', '土里', '天上'], correct: 1 },
+            { question: '一年有几个季节？', options: ['2个', '3个', '4个', '5个'], correct: 2 },
+            { question: '星期几之后是星期三？', options: ['星期一', '星期二', '星期四', '星期五'], correct: 1 },
+            { question: '苹果是什么形状的？', options: ['正方形', '圆形', '三角形', '长方形'], correct: 1 },
+            { question: '彩虹有几种颜色？', options: ['5种', '6种', '7种', '8种'], correct: 2 }
+        ];
+        let currentQuizIndex2 = 0;
+        let quizScore2 = 0;
+        let quizAnswered2 = false;
+
+        Reveal.on('slidechanged', function(event) {
+            if (event.indexh === 2) initGuessNumber2();
+            if (event.indexh === 3) initColorMatch2();
+            if (event.indexh === 4) initQuiz2();
+        });
+
+        function initGuessNumber2() {
+            guessTarget2 = Math.floor(Math.random() * 100) + 1;
+            guessCount2 = 0;
+            guessHistory2 = [];
+            document.getElementById('guessCount2').textContent = '0';
+            document.getElementById('guessFeedback2').innerHTML = '';
+            document.getElementById('guessHistory2').innerHTML = '';
+            document.getElementById('guessInput2').value = '';
+        }
+
+        function makeGuess2() {
+            const input = document.getElementById('guessInput2');
+            const guess = parseInt(input.value);
+            
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                showFeedback2('guessFeedback2', '请输入1-100之间的数字！', 'hint');
+                return;
+            }
+
+            guessCount2++;
+            document.getElementById('guessCount2').textContent = guessCount2;
+            
+            let hint = '';
+            if (guess === guessTarget2) {
+                showFeedback2('guessFeedback2', '🎉 太棒了！猜对啦！', 'correct');
+                createConfetti2();
+                hint = `${guess} ✅ 正确！`;
+            } else if (guess < guessTarget2) {
+                showFeedback2('guessFeedback2', '📈 太小了！再大一点！', 'hint');
+                hint = `${guess} ⬆️ 小了`;
+            } else {
+                showFeedback2('guessFeedback2', '📉 太大了！再小一点！', 'hint');
+                hint = `${guess} ⬇️ 大了`;
+            }
+
+            guessHistory2.unshift(hint);
+            updateHistory2();
+        }
+
+        function resetGuessNumber2() {
+            initGuessNumber2();
+        }
+
+        function updateHistory2() {
+            const historyDiv = document.getElementById('guessHistory2');
+            historyDiv.innerHTML = guessHistory2.slice(0, 8).map((h, i) => 
+                `<div class="history-item">${guessHistory2.length - i}. ${h}</div>`
+            ).join('');
+        }
+
+        function initColorMatch2() {
+            colorScore2 = 0;
+            colorRound2 = 1;
+            document.getElementById('colorScore2').textContent = '0';
+            document.getElementById('colorRound2').textContent = '1';
+            document.getElementById('colorFeedback2').innerHTML = '';
+            generateColorRound2();
+        }
+
+        function generateColorRound2() {
+            targetColorIndex2 = Math.floor(Math.random() * colors2.length);
+            document.getElementById('targetColor2').style.background = colors2[targetColorIndex2].color;
+            
+            const shuffled = [...colors2].sort(() => Math.random() - 0.5);
+            const buttonsDiv = document.getElementById('colorButtons2');
+            buttonsDiv.innerHTML = shuffled.map((c, i) => 
+                `<button class="color-btn" style="background: ${c.color};" 
+                    onclick="selectColor2(${colors2.indexOf(c)})"></button>`
+            ).join('');
+        }
+
+        function selectColor2(index) {
+            if (index === targetColorIndex2) {
+                colorScore2 += 10;
+                document.getElementById('colorScore2').textContent = colorScore2;
+                showFeedback2('colorFeedback2', '🎉 太棒了！颜色正确！', 'correct');
+                createConfetti2();
+            } else {
+                showFeedback2('colorFeedback2', `😅 不对哦，正确答案是${colors2[targetColorIndex2].name}！`, 'wrong');
+            }
+
+            setTimeout(() => {
+                colorRound2++;
+                document.getElementById('colorRound2').textContent = colorRound2;
+                document.getElementById('colorFeedback2').innerHTML = '';
+                generateColorRound2();
+            }, 1500);
+        }
+
+        function resetColorMatch2() {
+            initColorMatch2();
+        }
+
+        function initQuiz2() {
+            currentQuizIndex2 = 0;
+            quizScore2 = 0;
+            quizAnswered2 = false;
+            document.getElementById('quizScore2').textContent = '0';
+            document.getElementById('quizTotalQuestions2').textContent = quizQuestions2.length;
+            showQuizQuestion2();
+        }
+
+        function showQuizQuestion2() {
+            if (currentQuizIndex2 >= quizQuestions2.length) {
+                document.getElementById('questionContainer2').innerHTML = `
+                    🎊 游戏结束！<br>
+                    你得了 ${quizScore2} 分！
+                `;
+                document.getElementById('quizOptions2').innerHTML = '';
+                document.getElementById('quizFeedback2').innerHTML = '';
+                createConfetti2();
+                return;
+            }
+
+            quizAnswered2 = false;
+            const q = quizQuestions2[currentQuizIndex2];
+            document.getElementById('quizQuestionNum2').textContent = currentQuizIndex2 + 1;
+            document.getElementById('quizProgress2').style.width = 
+                ((currentQuizIndex2) / quizQuestions2.length * 100) + '%';
+            document.getElementById('questionContainer2').textContent = q.question;
+            document.getElementById('quizFeedback2').innerHTML = '';
+            
+            document.getElementById('quizOptions2').innerHTML = q.options.map((opt, i) => 
+                `<div class="quiz-option" onclick="selectQuizOption2(${i})">${opt}</div>`
+            ).join('');
+        }
+
+        function selectQuizOption2(index) {
+            if (quizAnswered2) return;
+            quizAnswered2 = true;
+
+            const q = quizQuestions2[currentQuizIndex2];
+            const options = document.querySelectorAll('#quizOptions2 .quiz-option');
+            
+            options[q.correct].classList.add('correct');
+            if (index !== q.correct) {
+                options[index].classList.add('wrong');
+                showFeedback2('quizFeedback2', `😅 不对哦，正确答案是：${q.options[q.correct]}`, 'wrong');
+            } else {
+                quizScore2 += 10;
+                document.getElementById('quizScore2').textContent = quizScore2;
+                showFeedback2('quizFeedback2', '🎉 太棒了！回答正确！', 'correct');
+                createConfetti2();
+            }
+
+            setTimeout(() => {
+                currentQuizIndex2++;
+                showQuizQuestion2();
+            }, 2000);
+        }
+
+        function resetQuiz2() {
+            initQuiz2();
+        }
+
+        function showFeedback2(elementId, message, type) {
+            const div = document.getElementById(elementId);
+            div.innerHTML = `<div class="feedback feedback-${type}">${message}</div>`;
+        }
+
+        function createConfetti2() {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00b894', '#ffeaa7'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
